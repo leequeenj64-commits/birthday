@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="theme-color" content="#FFF9F7" />
+<title>给饶自飞24岁的心愿卡 🎁</title>
+<style>
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    color:#3A2A2E;-webkit-font-smoothing:antialiased;
+    background:
+      radial-gradient(circle at 10% -5%, #FFE3EC 0%, rgba(255,227,236,0) 45%),
+      radial-gradient(circle at 95% 5%, #FFF1DA 0%, rgba(255,241,218,0) 40%),
+      #FFF9F7;
+    min-height:100vh;
+  }
+  .wrap{max-width:540px;margin:0 auto;padding:28px 18px 64px}
+
+  /* ---------- 首页 ---------- */
+  .hero{text-align:center;padding:14px 0 26px}
+  .tag{font-size:11px;letter-spacing:.22em;color:#C99AA6;font-weight:700}
+  .hero h1{font-size:26px;margin:12px 0 10px;letter-spacing:-.02em}
+  .hero .sub{font-size:14px;line-height:1.75;color:#8E7A80;margin:0}
+
+  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+  .wcard{
+    position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:6px;
+    padding:16px 14px;border:none;border-radius:20px;height:100%;
+    background:var(--tint);color:#3A2A2E;text-align:left;font:inherit;cursor:pointer;
+    box-shadow:0 2px 10px rgba(180,140,150,.10);
+    transition:transform .18s ease, box-shadow .18s ease;
+    animation:pop .45s cubic-bezier(.2,.8,.3,1) both;
+  }
+  .wcard.custom{border:1.8px dashed #B79CF0;background:#F7F1FF}
+  .wcard::after{
+    content:"";position:absolute;inset:0;border-radius:20px;
+    background:linear-gradient(160deg,rgba(255,255,255,.55),rgba(255,255,255,0) 55%);
+    pointer-events:none;
+  }
+  .wcard:nth-child(1){animation-delay:.02s}
+  .wcard:nth-child(2){animation-delay:.06s}
+  .wcard:nth-child(3){animation-delay:.10s}
+  .wcard:nth-child(4){animation-delay:.14s}
+  .wcard:nth-child(5){animation-delay:.18s}
+  .wcard:nth-child(6){animation-delay:.22s}
+  .wcard:nth-child(7){animation-delay:.26s}
+  .wcard:nth-child(8){animation-delay:.30s}
+  .wcard:nth-child(9){animation-delay:.34s}
+  .wcard:active{transform:scale(.965)}
+  @media (hover:hover){
+    .wcard:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(180,140,150,.20)}
+  }
+  .wemoji{font-size:26px;line-height:1;position:relative;z-index:1}
+  .wtitle{font-size:15px;font-weight:700;position:relative;z-index:1}
+  .wdesc{font-size:12px;line-height:1.5;color:#7C686E;opacity:.92;position:relative;z-index:1}
+  .wpick{font-size:11px;color:#B08A94;font-weight:700;margin-top:2px;position:relative;z-index:1}
+
+  .foot{text-align:center;font-size:12.5px;line-height:1.8;color:#A08A90;margin:28px 0 0}
+
+  /* ---------- 写悄悄话 / 自定义 ---------- */
+  .back{background:none;border:none;font:inherit;font-size:14px;color:#A08A90;padding:0 0 16px;cursor:pointer}
+  .preview{
+    background:var(--tint);border-radius:26px;padding:36px 22px;text-align:center;
+    box-shadow:0 10px 34px rgba(180,140,150,.15);
+    animation:rise .45s cubic-bezier(.2,.8,.3,1) both;
+  }
+  .preview .wemoji.big{font-size:54px;display:block;animation:floaty 3s ease-in-out infinite}
+  .preview h2{margin:14px 0 6px;font-size:22px}
+  .preview p{margin:0;color:#7C686E;font-size:14px;line-height:1.65;word-break:break-word}
+
+  .field{display:block;margin:22px 0 16px}
+  .field span{display:block;font-size:12px;color:#8E7A80;margin-bottom:8px;font-weight:700}
+  textarea,.inp{
+    width:100%;padding:14px;border-radius:16px;border:1.5px solid #F0DFE3;background:#fff;
+    font:inherit;font-size:14px;resize:none;outline:none;color:inherit;line-height:1.6;
+  }
+  textarea:focus,.inp:focus{border-color:#FFB3C6}
+  .counter{font-size:11px;color:#B59AA2;text-align:right;margin-top:4px}
+
+  .emoji-row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:20px 0 4px}
+  .epick{
+    width:44px;height:44px;border-radius:14px;border:1.5px solid #F0DFE3;background:#fff;
+    font-size:20px;cursor:pointer;display:flex;align-items:center;justify-content:center;
+    transition:transform .15s ease,border-color .15s ease,background .15s ease;
+  }
+  .epick.on{border-color:#FF8FA8;background:#FFF0F4;transform:scale(1.07)}
+
+  .primary{
+    width:100%;padding:16px;border:none;border-radius:18px;font:inherit;font-size:16px;font-weight:700;
+    color:#fff;background:linear-gradient(135deg,#FF8FA8,#FF6B8B);
+    box-shadow:0 10px 24px rgba(255,107,139,.32);cursor:pointer;
+    transition:transform .15s ease;margin-top:6px;
+  }
+  .primary:active{transform:scale(.98)}
+
+  .linkbox{margin-top:16px;padding:16px;border-radius:18px;background:#fff;border:1.5px dashed #F3D9DF}
+  .linkbox .lbl{font-size:12px;color:#8E7A80;margin-bottom:10px;line-height:1.6;font-weight:600}
+  .linktext{
+    font-size:12.5px;line-height:1.7;word-break:break-all;color:#6B565C;
+    background:#FFF4F7;padding:12px;border-radius:12px;max-height:110px;overflow:auto;white-space:pre-wrap;
+  }
+  .copy{
+    width:100%;margin-top:10px;padding:12px;border-radius:14px;border:none;
+    background:#FFE3EB;color:#D9557A;font:inherit;font-size:14px;font-weight:700;cursor:pointer;
+    transition:transform .15s ease;
+  }
+  .copy:active{transform:scale(.98)}
+  .linkbox.warn{border-color:#FFE0B2;background:#FFFBF2}
+
+  /* ---------- 收到的卡片 ---------- */
+  .center{text-align:center;padding-top:34px}
+  .bigcard{
+    position:relative;border-radius:30px;padding:44px 24px 34px;text-align:center;
+    background:var(--tint);box-shadow:0 18px 54px rgba(180,140,150,.20);
+    animation:rise .55s cubic-bezier(.2,.8,.3,1) both;
+    overflow:hidden;
+  }
+  .bigcard::before{
+    content:"";position:absolute;inset:10px;border:1.5px dashed rgba(255,255,255,.85);
+    border-radius:22px;pointer-events:none;
+  }
+  .from{font-size:11.5px;letter-spacing:.14em;color:#A08088;font-weight:700;margin-bottom:18px}
+  .cemoji{font-size:64px;line-height:1;animation:floaty 3s ease-in-out infinite}
+  .bigcard h1{font-size:24px;margin:16px 0 8px;position:relative;word-break:break-word}
+  .cdesc{font-size:14px;line-height:1.7;color:#7C686E;margin:0 0 16px;position:relative;word-break:break-word}
+  .cnote{
+    font-size:14.5px;line-height:1.7;color:#C9527A;font-weight:600;
+    background:rgba(255,255,255,.7);padding:12px 14px;border-radius:14px;
+    margin:0 auto 16px;max-width:300px;position:relative;word-break:break-word;
+  }
+  .ticket-no{font-size:10.5px;letter-spacing:.2em;color:#B59AA2;margin-top:6px}
+  .donemark{margin-top:22px;font-size:15px;font-weight:700;color:#4FAE8B}
+
+  /* ---------- 动画 ---------- */
+  @keyframes pop{from{opacity:0;transform:translateY(10px) scale(.97)}to{opacity:1;transform:none}}
+  @keyframes rise{from{opacity:0;transform:translateY(24px) scale(.96)}to{opacity:1;transform:none}}
+  @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+  .particle{position:fixed;top:-40px;z-index:99;pointer-events:none;animation:fall 2.2s ease-in forwards}
+  @keyframes fall{
+    0%{transform:translateY(0) rotate(0);opacity:1}
+    100%{transform:translateY(105vh) rotate(360deg);opacity:0}
+  }
+</style>
+</head>
+<body>
+<div id="app"></div>
+
+<script>
+/* =========================================================
+   ① 心愿卡列表（最后一张“我自己说”是自定义入口）
+   ========================================================= */
+const WISHES = [
+  { id:'meal',   emoji:'🍜', title:'一起吃顿好的',   desc:'你选餐厅，我买单，吃饱了再散步',     tint:'#FFE9D6' },
+  { id:'meet',   emoji:'✈️', title:'见一面',         desc:'不管谁飞过去，把见面的日子定下来',   tint:'#DCEBFF' },
+  { id:'movie',  emoji:'🎬', title:'陪你看一部电影', desc:'同时按下播放键，边看边吐槽',         tint:'#E7E0FF' },
+  { id:'call',   emoji:'📞', title:'一整晚的电话',   desc:'想聊到几点就到几点，我不喊困',       tint:'#D9F4E6' },
+  { id:'letter', emoji:'💌', title:'一封手写信',     desc:'真的写、真的寄，纸上有我的字',       tint:'#FFE1EA' },
+  { id:'hug',    emoji:'😤', title:'无条件哄你一次', desc:'心情不好的时候用，我保证不讲道理',   tint:'#FFE0DC' },
+  { id:'trip',   emoji:'🗺️', title:'一起规划一次旅行', desc:'你说想去哪，我们把攻略做出来',     tint:'#D6EEF5' },
+  { id:'custom', emoji:'✏️', title:'我自己说',       desc:'想要什么，你自己写，我都答应你',                 tint:'#F0E6FF', custom:true }
+];
+
+/* =========================================================
+   ② 文案配置
+   ========================================================= */
+const CONFIG = {
+  fromName : '你的女朋友',
+  heroTitle: '生日快乐，我的宝贝',
+  heroSub  : '异地很远，但我想给你留一点随时能用的特权。<br>挑一张心愿卡，什么时候想用，就发给我。',
+  footer   : '每一张我都会兑现，不限次数，别客气 💕'
+};
+
+/* ================== 工具函数 ================== */
+const app = document.getElementById('app');
+
+function esc(s){
+  return String(s == null ? '' : s).replace(/[&<>"']/g, c => (
+    { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]
+  ));
+}
+
+function b64e(str){
+  const bytes = new TextEncoder().encode(str);
+  let bin = '';
+  for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+  return btoa(bin).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+}
+function b64d(str){
+  str = str.replace(/-/g,'+').replace(/_/g,'/');
+  while (str.length % 4) str += '=';
+  const bin = atob(str);
+  const bytes = Uint8Array.from(bin, c => c.charCodeAt(0));
+  return new TextDecoder().decode(bytes);
+}
+
+async function copyText(t){
+  try{
+    if (navigator.clipboard && window.isSecureContext){
+      await navigator.clipboard.writeText(t);
+      return true;
+    }
+  }catch(e){ /* 降级 */ }
+  const ta = document.createElement('textarea');
+  ta.value = t;
+  ta.setAttribute('readonly','');
+  ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0';
+  document.body.appendChild(ta);
+  ta.select();
+  ta.setSelectionRange(0, ta.value.length);
+  let ok = false;
+  try{ ok = document.execCommand('copy'); }catch(e){ ok = false; }
+  ta.remove();
+  return ok;
+}
+
+function bindCopy(root, getText, btn){
+  btn.addEventListener('click', async () => {
+    const ok = await copyText(getText());
+    const old = btn.textContent;
+    btn.textContent = ok ? '已复制 ✅ 快去粘贴吧' : '复制失败，请长按文字手动复制';
+    setTimeout(() => { btn.textContent = old; }, 1800);
+  });
+}
+
+function burst(){
+  const list = ['💕','✨','🎉','💖','🌸','🎊'];
+  for (let i = 0; i < 16; i++){
+    const s = document.createElement('span');
+    s.className = 'particle';
+    s.textContent = list[i % list.length];
+    s.style.left = (Math.random() * 100) + '%';
+    s.style.fontSize = (14 + Math.random() * 18) + 'px';
+    s.style.animationDelay = (Math.random() * 0.5) + 's';
+    document.body.appendChild(s);
+    setTimeout(() => s.remove(), 2800);
+  }
+}
+
+/* ================== 生成结果区（复用） ================== */
+function showResult(payload, container){
+  const code = b64e(JSON.stringify(payload));
+
+  const base = (location.protocol === 'file:')
+    ? ''
+    : location.origin + location.pathname + location.search;
+  const url = base ? (base + '#w=' + code) : '';
+
+  const text =
+    '💌 我选好我的心愿卡啦！\n\n' +
+    payload.emoji + ' ' + payload.title + '\n' +
+    payload.desc + '\n' +
+    (payload.note ? '\n悄悄话：' + payload.note + '\n' : '') +
+    '\n记得兑现哦～';
+
+  container.innerHTML = `
+    <div class="linkbox">
+      <div class="lbl">① 复制这段文字，直接微信发给她 👇</div>
+      <div class="linktext" id="txt">${esc(text)}</div>
+      <button class="copy" id="copyTxt">复制文字</button>
+    </div>
+    ${url ? `
+    <div class="linkbox">
+      <div class="lbl">② 或者复制这个链接，她打开就能看到会动的卡片 ✨</div>
+      <div class="linktext" id="lnk">${esc(url)}</div>
+      <button class="copy" id="copyLnk">复制链接</button>
+    </div>` : `
+    <div class="linkbox warn">
+      <div class="lbl">⚠️ 现在是用本地文件打开的，链接没法分享给别人。<br>把网页传到网上（比如 GitHub Pages）之后就能生成链接啦，先用上面复制文字的方式吧～</div>
+    </div>`}
+  `;
+
+  bindCopy(container, () => text, container.querySelector('#copyTxt'));
+  if (url) bindCopy(container, () => url, container.querySelector('#copyLnk'));
+}
+
+/* ================== 路由 ================== */
+function getRoute(){
+  const raw = location.hash.replace(/^#/, '');
+  if (raw.startsWith('w=')){
+    try{
+      return { name:'card', data: JSON.parse(b64d(raw.slice(2))) };
+    }catch(e){
+      return { name:'home' };
+    }
+  }
+  return { name:'home' };
+}
+
+function render(){
+  const route = getRoute();
+  if (route.name === 'card') renderCard(route.data);
+  else renderHome();
+}
+
+/* ================== 首页：挑卡片 ================== */
+function renderHome(){
+  document.title = '给你的心愿卡 🎁';
+  app.innerHTML = `
+    <div class="wrap">
+      <header class="hero">
+        <div class="tag">BIRTHDAY GIFT</div>
+        <h1>${CONFIG.heroTitle}</h1>
+        <p class="sub">${CONFIG.heroSub}</p>
+      </header>
+      <div class="grid">
+        ${WISHES.map(w => `
+          <button class="wcard ${w.custom ? 'custom' : ''}" data-id="${esc(w.id)}" style="--tint:${esc(w.tint)}">
+            <span class="wemoji">${w.emoji}</span>
+            <span class="wtitle">${esc(w.title)}</span>
+            <span class="wdesc">${esc(w.desc)}</span>
+            <span class="wpick">选这张 ›</span>
+          </button>
+        `).join('')}
+      </div>
+      <p class="foot">${CONFIG.footer}</p>
+    </div>
+  `;
+  app.querySelectorAll('.wcard').forEach(el => {
+    el.addEventListener('click', () => {
+      if (el.dataset.id === 'custom') renderCustom();
+      else renderCompose(el.dataset.id);
+    });
+  });
+  window.scrollTo(0, 0);
+}
+
+/* ================== 固定卡：写悄悄话 + 生成 ================== */
+function renderCompose(id){
+  const w = WISHES.find(x => x.id === id);
+  if (!w) return renderHome();
+
+  app.innerHTML = `
+    <div class="wrap">
+      <button class="back" id="back">‹ 换一张</button>
+      <div class="preview" style="--tint:${esc(w.tint)}">
+        <span class="wemoji big">${w.emoji}</span>
+        <h2>${esc(w.title)}</h2>
+        <p>${esc(w.desc)}</p>
+      </div>
+      <label class="field">
+        <span>想对她说的话（可以不写，最多 80 字）</span>
+        <textarea id="note" rows="3" maxlength="80" placeholder="比如：这个周末就想用…"></textarea>
+      </label>
+      <button class="primary" id="gen">生成我的心愿卡 💌</button>
+      <div id="result"></div>
+    </div>
+  `;
+
+  document.getElementById('back').addEventListener('click', () => { location.hash = ''; });
+
+  document.getElementById('gen').addEventListener('click', () => {
+    const note = (document.getElementById('note').value || '').trim().slice(0, 80);
+    showResult({
+      id: w.id, emoji: w.emoji, title: w.title, desc: w.desc,
+      tint: w.tint, note, from: CONFIG.fromName, t: Date.now()
+    }, document.getElementById('result'));
+
+    document.getElementById('gen').style.display = 'none';
+    document.getElementById('result').scrollIntoView({ behavior:'smooth', block:'center' });
+  });
+}
+
+/* ================== 自定义卡：他自己填 ================== */
+function renderCustom(){
+  const emojis = ['✨','🎈','🍰','🌙','💫','🧸','🎀','🍓','🛍️','🧋'];
+  let picked = '✨';
+
+  app.innerHTML = `
+    <div class="wrap">
+      <button class="back" id="back">‹ 换一张</button>
+      <div class="preview" style="--tint:#F0E6FF">
+        <span class="wemoji big" id="pEmoji">✨</span>
+        <h2 id="pTitle">我自己说</h2>
+        <p id="pDesc">想要什么，你自己写</p>
+      </div>
+
+      <div class="emoji-row">
+        ${emojis.map((e, i) => `
+          <button class="epick ${i === 0 ? 'on' : ''}" data-e="${e}">${e}</button>
+        `).join('')}
+      </div>
+
+      <label class="field">
+        <span>心愿标题（必填，最多 16 字）</span>
+        <input class="inp" id="cTitle" maxlength="16" placeholder="比如：陪我打一晚上游戏" />
+        <div class="counter" id="tCount">0/16</div>
+      </label>
+
+      <label class="field">
+        <span>心愿描述（可选，最多 500 字）</span>
+        <input class="inp" id="cDesc" maxlength="500" placeholder="比如：输的人负责点外卖" />
+        <div class="counter" id="dCount">0/500</div>
+      </label>
+
+      <label class="field">
+        <span>想对她说的话（可选，最多 500 字）</span>
+        <textarea id="cNote" rows="3" maxlength="500" placeholder="比如：这个心愿我想留到下次见面用"></textarea>
+        <div class="counter" id="nCount">0/500</div>
+      </label>
+
+      <button class="primary" id="gen">生成我的心愿卡 💌</button>
+      <div id="result"></div>
+    </div>
+  `;
+
+  document.getElementById('back').addEventListener('click', () => { location.hash = ''; });
+
+  const tEl = document.getElementById('cTitle');
+  const dEl = document.getElementById('cDesc');
+  const nEl = document.getElementById('cNote');
+  const pT  = document.getElementById('pTitle');
+  const pD  = document.getElementById('pDesc');
+
+  function sync(){
+    pT.textContent = tEl.value.trim() || '我自己说';
+    pD.textContent = dEl.value.trim() || '想要什么，你自己写';
+    document.getElementById('tCount').textContent = tEl.value.length + '/16';
+    document.getElementById('dCount').textContent = dEl.value.length + '/500';
+    document.getElementById('nCount').textContent = nEl.value.length + '/500';
+  }
+  tEl.addEventListener('input', sync);
+  dEl.addEventListener('input', sync);
+  nEl.addEventListener('input', sync);
+
+  app.querySelectorAll('.epick').forEach(b => {
+    b.addEventListener('click', () => {
+      app.querySelectorAll('.epick').forEach(x => x.classList.remove('on'));
+      b.classList.add('on');
+      picked = b.dataset.e;
+      document.getElementById('pEmoji').textContent = picked;
+    });
+  });
+
+  document.getElementById('gen').addEventListener('click', () => {
+    const title = tEl.value.trim();
+    if (!title){
+      alert('先写一个心愿标题吧～');
+      tEl.focus();
+      return;
+    }
+    const desc = dEl.value.trim() || '这是我自己许下的心愿';
+    const note = nEl.value.trim().slice(0, 500);
+
+    showResult({
+      id: 'custom', emoji: picked, title, desc,
+      tint: '#F0E6FF', note, from: CONFIG.fromName, t: Date.now()
+    }, document.getElementById('result'));
+
+    document.getElementById('gen').style.display = 'none';
+    document.getElementById('result').scrollIntoView({ behavior:'smooth', block:'center' });
+  });
+}
+
+/* ================== 收到卡片 ================== */
+function renderCard(data){
+  const tint = /^#[0-9a-fA-F]{3,8}$/.test(data.tint || '') ? data.tint : '#FFEFF3';
+  const key = 'redeemed_' + (data.t || data.id || 'x');
+  const done = localStorage.getItem(key) === '1';
+  const no = String(data.t || Date.now()).slice(-4);
+
+  document.title = '收到一张心愿卡 💌';
+
+  app.innerHTML = `
+    <div class="wrap center">
+      <div class="bigcard" style="--tint:${tint}">
+        <div class="from">来自 ${esc(data.from || '她')} 的心愿卡</div>
+        <div class="cemoji">${esc(data.emoji || '🎁')}</div>
+        <h1>${esc(data.title || '')}</h1>
+        <p class="cdesc">${esc(data.desc || '')}</p>
+        ${data.note ? `<div class="cnote">“${esc(data.note)}”</div>` : ''}
+        <div class="ticket-no">NO.${esc(no)}</div>
+      </div>
+
+      ${done
+        ? `<div class="donemark">✅ 这张已经兑现过啦</div>`
+        : `<button class="primary" id="redeem" style="margin-top:24px">我要兑现这张 💕</button>`}
+
+      <div id="replyArea"></div>
+      <p class="foot">这是我给你的生日礼物，随时都能用 🎂</p>
+    </div>
+  `;
+
+  const btn = document.getElementById('redeem');
+  if (btn){
+    btn.addEventListener('click', () => {
+      localStorage.setItem(key, '1');
+      btn.remove();
+      burst();
+
+      const reply =
+        '我答应你啦 💕\n\n' +
+        '心愿卡：' + (data.emoji || '') + ' ' + (data.title || '') + '\n' +
+        (data.desc || '') + '\n' +
+        (data.note ? '你的悄悄话：' + data.note + '\n' : '') +
+        '\n等我来兑现～';
+
+      const area = document.getElementById('replyArea');
+      area.innerHTML = `
+        <div class="linkbox">
+          <div class="lbl">复制这句话回给她 👇</div>
+          <div class="linktext">${esc(reply)}</div>
+          <button class="copy" id="copyReply">复制回信</button>
+        </div>
+      `;
+      bindCopy(area, () => reply, document.getElementById('copyReply'));
+      area.scrollIntoView({ behavior:'smooth', block:'center' });
+    });
+  }
+}
+
+/* ================== 启动 ================== */
+window.addEventListener('hashchange', render);
+render();
+</script>
+</body>
+</html>
