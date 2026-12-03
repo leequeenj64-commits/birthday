@@ -167,10 +167,11 @@ const WISHES = [
    ② 文案配置
    ========================================================= */
 const CONFIG = {
+ pushplusToken: 'd107117981404b438b4f0554ac1954f3', // 👈 这里换成你的Token
   fromName : '你的女朋友',
-  heroTitle: '生日快乐，我的宝贝',
+  heroTitle: '生日快乐，饶自飞，我的宝贝',
   heroSub  : '异地很远，但我想给你留一点随时能用的特权。<br>挑一张心愿卡，什么时候想用，就发给我。',
-  footer   : '每一张我都会兑现，不限次数，别客气 💕'
+  footer   : '任何选择我都会兑现，别客气 💕'
 };
 
 /* ================== 工具函数 ================== */
@@ -238,7 +239,15 @@ function burst(){
     setTimeout(() => s.remove(), 2800);
   }
 }
-
+// 👇 添加发送推送的函数
+function sendPush(title, content) {
+  if (!CONFIG.pushplusToken) {
+    console.log('未配置 Token，跳过推送');
+    return;
+  }
+  const url = `https://www.pushplus.plus/send?token=${CONFIG.pushplusToken}&title=${encodeURIComponent(title)}&content=${encodeURIComponent(content)}&template=html`;
+  fetch(url, { mode: 'no-cors' }).catch(err => console.log('推送失败:', err));
+}
 /* ================== 生成结果区（复用） ================== */
 function showResult(payload, container){
   const code = b64e(JSON.stringify(payload));
@@ -489,6 +498,16 @@ function renderCard(data){
       localStorage.setItem(key, '1');
       btn.remove();
       burst();
+       // 👇 加上这几行，触发推送
+      const pushTitle = `💌 你的男朋友选了心愿卡！`;
+      const pushContent = `
+        <h3>${data.emoji} ${data.title}</h3>
+        <p>${data.desc}</p>
+        ${data.note ? `<p style="color:#C9527A">他的悄悄话：${data.note}</p>` : ''}
+        <hr><p>快去微信找他兑现吧！</p>
+      `;
+      sendPush(pushTitle, pushContent);
+      // 👆 加上这几行
 
       const reply =
         '我答应你啦 💕\n\n' +
