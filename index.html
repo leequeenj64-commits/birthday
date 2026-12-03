@@ -265,12 +265,7 @@ function showResult(payload, container){
     '\n记得兑现哦～';
 
   container.innerHTML = `
-    <div class="linkbox">
-      <div class="lbl">① 复制这段文字，直接微信发给她 👇</div>
-      <div class="linktext" id="txt">${esc(text)}</div>
-      <button class="copy" id="copyTxt">复制文字</button>
-    </div>
-    ${url ? `
+   
     <div class="linkbox">
       <div class="lbl">② 或者复制这个链接，她打开就能看到会动的卡片 ✨</div>
       <div class="linktext" id="lnk">${esc(url)}</div>
@@ -350,8 +345,8 @@ function renderCompose(id){
         <p>${esc(w.desc)}</p>
       </div>
       <label class="field">
-        <span>想对她说的话（可以不写，最多 80 字）</span>
-        <textarea id="note" rows="3" maxlength="80" placeholder="比如：这个周末就想用…"></textarea>
+        <span>想对她说的话（可以不写，最多 520字）</span>
+        <textarea id="note" rows="3" maxlength="520" placeholder="比如：这个周末就想用…"></textarea>
       </label>
       <button class="primary" id="gen">生成我的心愿卡 💌</button>
       <div id="result"></div>
@@ -399,15 +394,15 @@ function renderCustom(){
       </label>
 
       <label class="field">
-        <span>心愿描述（可选，最多 500 字）</span>
-        <input class="inp" id="cDesc" maxlength="500" placeholder="比如：输的人负责点外卖" />
-        <div class="counter" id="dCount">0/500</div>
+        <span>心愿描述（可选，最多 520 字）</span>
+        <input class="inp" id="cDesc" maxlength="500" placeholder="比如：想见我" />
+        <div class="counter" id="dCount">0/520</div>
       </label>
 
       <label class="field">
-        <span>想对她说的话（可选，最多 500 字）</span>
+        <span>想对她说的话（可选，最多 520 字）</span>
         <textarea id="cNote" rows="3" maxlength="500" placeholder="比如：这个心愿我想留到下次见面用"></textarea>
-        <div class="counter" id="nCount">0/500</div>
+        <div class="counter" id="nCount">0/520</div>
       </label>
 
       <button class="primary" id="gen">生成我的心愿卡 💌</button>
@@ -475,7 +470,7 @@ function renderCard(data){
   app.innerHTML = `
     <div class="wrap center">
       <div class="bigcard" style="--tint:${tint}">
-        <div class="from">来自 ${esc(data.from || '她')} 的心愿卡</div>
+        <div class="from">来自 ${esc(data.from || '他')} 的心愿卡</div>
         <div class="cemoji">${esc(data.emoji || '🎁')}</div>
         <h1>${esc(data.title || '')}</h1>
         <p class="cdesc">${esc(data.desc || '')}</p>
@@ -485,7 +480,7 @@ function renderCard(data){
 
       ${done
         ? `<div class="donemark">✅ 这张已经兑现过啦</div>`
-        : `<button class="primary" id="redeem" style="margin-top:24px">我要兑现这张 💕</button>`}
+        : `<button class="primary" id="redeem" style="margin-top:24px">收到，我会为你兑现这张 💕</button>`}
 
       <div id="replyArea"></div>
       <p class="foot">这是我给你的生日礼物，随时都能用 🎂</p>
@@ -504,7 +499,7 @@ function renderCard(data){
         <h3>${data.emoji} ${data.title}</h3>
         <p>${data.desc}</p>
         ${data.note ? `<p style="color:#C9527A">他的悄悄话：${data.note}</p>` : ''}
-        <hr><p>快去微信找他兑现吧！</p>
+        <hr><p>快去微信找她兑现吧！</p>
       `;
       sendPush(pushTitle, pushContent);
       // 👆 加上这几行
