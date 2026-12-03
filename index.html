@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <meta name="theme-color" content="#FFF9F7" />
-<title>给饶自飞24岁的心愿卡 🎁</title>
+<title>给你的心愿卡 🎁</title>
 <style>
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{margin:0;padding:0}
@@ -150,7 +150,7 @@
 
 <script>
 /* =========================================================
-   ① 心愿卡列表（最后一张“我自己说”是自定义入口）
+   ① 心愿卡列表
    ========================================================= */
 const WISHES = [
   { id:'meal',   emoji:'🍜', title:'一起吃顿好的',   desc:'你选餐厅，我买单，吃饱了再散步',     tint:'#FFE9D6' },
@@ -164,14 +164,15 @@ const WISHES = [
 ];
 
 /* =========================================================
-   ② 文案配置
+   ② 文案配置 & 你的专属推送 Token 👇👇👇
    ========================================================= */
 const CONFIG = {
- pushplusToken: 'd107117981404b438b4f0554ac1954f3', // 👈 这里换成你的Token
+  // ⚠️ 把这行单引号里的字母换成你在 pushplus.plus 获取的 Token！
+  pushplusToken: 'd107117981404b438b4f0554ac1954f3', 
   fromName : '你的女朋友',
-  heroTitle: '生日快乐，饶自飞，我的宝贝',
+  heroTitle: '生日快乐，饶自飞，我最爱的宝贝',
   heroSub  : '异地很远，但我想给你留一点随时能用的特权。<br>挑一张心愿卡，什么时候想用，就发给我。',
-  footer   : '任何选择我都会兑现，别客气 💕'
+  footer   : '任何一张我都会兑现，别客气 💕'
 };
 
 /* ================== 工具函数 ================== */
@@ -195,6 +196,16 @@ function b64d(str){
   const bin = atob(str);
   const bytes = Uint8Array.from(bin, c => c.charCodeAt(0));
   return new TextDecoder().decode(bytes);
+}
+
+// 发送微信推送
+function sendPush(title, content) {
+  if (!CONFIG.pushplusToken || CONFIG.pushplusToken === 'd107117981404b438b4f0554ac1954f3') {
+    console.log('未配置 PushPlus Token，跳过推送');
+    return;
+  }
+  const url = `https://www.pushplus.plus/send?token=${CONFIG.pushplusToken}&title=${encodeURIComponent(title)}&content=${encodeURIComponent(content)}&template=html`;
+  fetch(url, { mode: 'no-cors' }).catch(err => console.log('推送失败:', err));
 }
 
 async function copyText(t){
@@ -239,15 +250,7 @@ function burst(){
     setTimeout(() => s.remove(), 2800);
   }
 }
-// 👇 添加发送推送的函数
-function sendPush(title, content) {
-  if (!CONFIG.pushplusToken) {
-    console.log('未配置 Token，跳过推送');
-    return;
-  }
-  const url = `https://www.pushplus.plus/send?token=${CONFIG.pushplusToken}&title=${encodeURIComponent(title)}&content=${encodeURIComponent(content)}&template=html`;
-  fetch(url, { mode: 'no-cors' }).catch(err => console.log('推送失败:', err));
-}
+
 /* ================== 生成结果区（复用） ================== */
 function showResult(payload, container){
   const code = b64e(JSON.stringify(payload));
@@ -265,7 +268,12 @@ function showResult(payload, container){
     '\n记得兑现哦～';
 
   container.innerHTML = `
-   
+    <div class="linkbox">
+      <div class="lbl">① 复制这段文字，直接微信发给她 👇</div>
+      <div class="linktext" id="txt">${esc(text)}</div>
+      <button class="copy" id="copyTxt">复制文字</button>
+    </div>
+    ${url ? `
     <div class="linkbox">
       <div class="lbl">② 或者复制这个链接，她打开就能看到会动的卡片 ✨</div>
       <div class="linktext" id="lnk">${esc(url)}</div>
@@ -345,7 +353,7 @@ function renderCompose(id){
         <p>${esc(w.desc)}</p>
       </div>
       <label class="field">
-        <span>想对她说的话（可以不写，最多 520字）</span>
+        <span>想对她说的话（可以不写，最多 520 字）</span>
         <textarea id="note" rows="3" maxlength="520" placeholder="比如：这个周末就想用…"></textarea>
       </label>
       <button class="primary" id="gen">生成我的心愿卡 💌</button>
@@ -357,9 +365,11 @@ function renderCompose(id){
 
   document.getElementById('gen').addEventListener('click', () => {
     const note = (document.getElementById('note').value || '').trim().slice(0, 80);
+    
+    // 注意这里：把发送者改成了“你的男朋友”
     showResult({
       id: w.id, emoji: w.emoji, title: w.title, desc: w.desc,
-      tint: w.tint, note, from: CONFIG.fromName, t: Date.now()
+      tint: w.tint, note, from: '你的男朋友', t: Date.now() 
     }, document.getElementById('result'));
 
     document.getElementById('gen').style.display = 'none';
@@ -395,13 +405,13 @@ function renderCustom(){
 
       <label class="field">
         <span>心愿描述（可选，最多 520 字）</span>
-        <input class="inp" id="cDesc" maxlength="500" placeholder="比如：想见我" />
+        <input class="inp" id="cDesc" maxlength="40" placeholder="比如：输的人负责点外卖" />
         <div class="counter" id="dCount">0/520</div>
       </label>
 
       <label class="field">
         <span>想对她说的话（可选，最多 520 字）</span>
-        <textarea id="cNote" rows="3" maxlength="500" placeholder="比如：这个心愿我想留到下次见面用"></textarea>
+        <textarea id="cNote" rows="3" maxlength="80" placeholder="比如：这个心愿我想留到下次见面用"></textarea>
         <div class="counter" id="nCount">0/520</div>
       </label>
 
@@ -421,9 +431,9 @@ function renderCustom(){
   function sync(){
     pT.textContent = tEl.value.trim() || '我自己说';
     pD.textContent = dEl.value.trim() || '想要什么，你自己写';
-    document.getElementById('tCount').textContent = tEl.value.length + '/16';
-    document.getElementById('dCount').textContent = dEl.value.length + '/500';
-    document.getElementById('nCount').textContent = nEl.value.length + '/500';
+    document.getElementById('tCount').textContent = tEl.value.length + '/520';
+    document.getElementById('dCount').textContent = dEl.value.length + '/520';
+    document.getElementById('nCount').textContent = nEl.value.length + '/520';
   }
   tEl.addEventListener('input', sync);
   dEl.addEventListener('input', sync);
@@ -446,11 +456,12 @@ function renderCustom(){
       return;
     }
     const desc = dEl.value.trim() || '这是我自己许下的心愿';
-    const note = nEl.value.trim().slice(0, 500);
+    const note = nEl.value.trim().slice(0, 520);
 
+    // 注意这里：把发送者改成了“你的男朋友”
     showResult({
       id: 'custom', emoji: picked, title, desc,
-      tint: '#F0E6FF', note, from: CONFIG.fromName, t: Date.now()
+      tint: '#F0E6FF', note, from: '你的男朋友', t: Date.now()
     }, document.getElementById('result'));
 
     document.getElementById('gen').style.display = 'none';
@@ -480,7 +491,7 @@ function renderCard(data){
 
       ${done
         ? `<div class="donemark">✅ 这张已经兑现过啦</div>`
-        : `<button class="primary" id="redeem" style="margin-top:24px">收到，我会为你兑现这张 💕</button>`}
+        : `<button class="primary" id="redeem" style="margin-top:24px">收到！我会为你兑现 💕</button>`}
 
       <div id="replyArea"></div>
       <p class="foot">这是我给你的生日礼物，随时都能用 🎂</p>
@@ -493,16 +504,17 @@ function renderCard(data){
       localStorage.setItem(key, '1');
       btn.remove();
       burst();
-       // 👇 加上这几行，触发推送
+
+      // 🌟 触发微信推送给你！
       const pushTitle = `💌 你的男朋友选了心愿卡！`;
       const pushContent = `
         <h3>${data.emoji} ${data.title}</h3>
         <p>${data.desc}</p>
         ${data.note ? `<p style="color:#C9527A">他的悄悄话：${data.note}</p>` : ''}
-        <hr><p>快去微信找她兑现吧！</p>
+        <hr>
+        <p>快去微信找他兑现吧！</p>
       `;
       sendPush(pushTitle, pushContent);
-      // 👆 加上这几行
 
       const reply =
         '我答应你啦 💕\n\n' +
@@ -513,8 +525,9 @@ function renderCard(data){
 
       const area = document.getElementById('replyArea');
       area.innerHTML = `
+        <div class="donemark">✨ 已经悄悄通知她啦</div>
         <div class="linkbox">
-          <div class="lbl">复制这句话回给她 👇</div>
+          <div class="lbl">你也可以复制这句话直接发给她 👇</div>
           <div class="linktext">${esc(reply)}</div>
           <button class="copy" id="copyReply">复制回信</button>
         </div>
