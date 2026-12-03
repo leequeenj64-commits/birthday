@@ -16,8 +16,9 @@
       radial-gradient(circle at 95% 5%, #FFF1DA 0%, rgba(255,241,218,0) 40%),
       #FFF9F7;
     min-height:100vh;
+    overflow-x:hidden;
   }
-  .wrap{max-width:540px;margin:0 auto;padding:28px 18px 64px}
+  .wrap{max-width:540px;margin:0 auto;padding:28px 18px 64px;position:relative;z-index:10}
 
   /* ---------- 首页 ---------- */
   .hero{text-align:center;padding:14px 0 26px}
@@ -48,7 +49,6 @@
   .wcard:nth-child(6){animation-delay:.22s}
   .wcard:nth-child(7){animation-delay:.26s}
   .wcard:nth-child(8){animation-delay:.30s}
-  .wcard:nth-child(9){animation-delay:.34s}
   .wcard:active{transform:scale(.965)}
   @media (hover:hover){
     .wcard:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(180,140,150,.20)}
@@ -134,15 +134,45 @@
   .ticket-no{font-size:10.5px;letter-spacing:.2em;color:#B59AA2;margin-top:6px}
   .donemark{margin-top:22px;font-size:15px;font-weight:700;color:#4FAE8B}
 
-  /* ---------- 动画 ---------- */
+  /* ================== 特效动画区 ================== */
+  /* 满屏蛋糕礼物下落 */
+  .fall-effect {
+    position: fixed; top: -50px; z-index: 999; pointer-events: none;
+    animation: fallDown linear forwards;
+    opacity: 0;
+  }
+  @keyframes fallDown {
+    0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+    10% { opacity: 0.8; }
+    90% { opacity: 0.8; }
+    100% { transform: translateY(105vh) rotate(360deg); opacity: 0; }
+  }
+
+  /* 满屏飘艺术字 */
+  .float-text {
+    position: fixed; bottom: -50px; z-index: 999; pointer-events: none;
+    font-family: 'KaiTi', 'STKaiti', 'Ma Shan Zheng', serif; /* 优先楷体，优雅复古 */
+    font-size: 22px; font-weight: bold;
+    /* 柔和的玫瑰金/香槟色渐变 */
+    background: linear-gradient(45deg, #D4A373, #FAEDCD, #E5B2B2, #D4A373);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0 2px 10px rgba(220, 180, 170, 0.3);
+    white-space: nowrap;
+    animation: floatUp 8s ease-in-out forwards;
+    opacity: 0;
+  }
+  @keyframes floatUp {
+    0% { transform: translateY(0) scale(0.9) rotate(-5deg); opacity: 0; }
+    15% { opacity: 0.7; }
+    80% { opacity: 0.7; }
+    100% { transform: translateY(-110vh) scale(1.1) rotate(5deg); opacity: 0; }
+  }
+
+  /* 基础动画 */
   @keyframes pop{from{opacity:0;transform:translateY(10px) scale(.97)}to{opacity:1;transform:none}}
   @keyframes rise{from{opacity:0;transform:translateY(24px) scale(.96)}to{opacity:1;transform:none}}
   @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
-  .particle{position:fixed;top:-40px;z-index:99;pointer-events:none;animation:fall 2.2s ease-in forwards}
-  @keyframes fall{
-    0%{transform:translateY(0) rotate(0);opacity:1}
-    100%{transform:translateY(105vh) rotate(360deg);opacity:0}
-  }
 </style>
 </head>
 <body>
@@ -150,7 +180,7 @@
 
 <script>
 /* =========================================================
-   ① 心愿卡列表
+   ① 心愿卡列表 (已删掉礼物卡片)
    ========================================================= */
 const WISHES = [
   { id:'meal',   emoji:'🍜', title:'一起吃顿好的',   desc:'你选餐厅，我买单，吃饱了再散步',     tint:'#FFE9D6' },
@@ -160,7 +190,7 @@ const WISHES = [
   { id:'letter', emoji:'💌', title:'一封手写信',     desc:'真的写、真的寄，纸上有我的字',       tint:'#FFE1EA' },
   { id:'hug',    emoji:'😤', title:'无条件哄你一次', desc:'心情不好的时候用，我保证不讲道理',   tint:'#FFE0DC' },
   { id:'trip',   emoji:'🗺️', title:'一起规划一次旅行', desc:'你说想去哪，我们把攻略做出来',     tint:'#D6EEF5' },
-  { id:'custom', emoji:'✏️', title:'我自己说',       desc:'想要什么，你自己写，我都答应你',                 tint:'#F0E6FF', custom:true }
+  { id:'custom', emoji:'✏️', title:'我自己说',       desc:'想要什么，你自己写',                 tint:'#F0E6FF', custom:true }
 ];
 
 /* =========================================================
@@ -237,21 +267,59 @@ function bindCopy(root, getText, btn){
   });
 }
 
+/* ================== 特效函数 ================== */
+function showCakeRain() {
+  const items = ['🎂', '🎁', '🎈', '🍰', '🧸', '🎀', '🛍️', '🥂'];
+  const count = 30;
+  for (let i = 0; i < count; i++) {
+    const span = document.createElement('span');
+    span.className = 'fall-effect';
+    span.textContent = items[Math.floor(Math.random() * items.length)];
+    span.style.left = Math.random() * 100 + 'vw';
+    span.style.fontSize = (Math.random() * 25 + 20) + 'px'; 
+    const duration = Math.random() * 4 + 6;
+    const delay = Math.random() * 5;
+    span.style.animationDuration = duration + 's';
+    span.style.animationDelay = delay + 's';
+    document.body.appendChild(span);
+    setTimeout(() => { span.remove(); }, (duration + delay) * 1000 + 1000);
+  }
+}
+
+function showLoveText() {
+  const text = '爱你的李继琼';
+  const count = 15; 
+  for (let i = 0; i < count; i++) {
+    const span = document.createElement('span');
+    span.className = 'float-text';
+    span.textContent = text;
+    span.style.left = (Math.random() * 80 + 10) + 'vw';
+    span.style.fontSize = (Math.random() * 10 + 18) + 'px'; 
+    const duration = Math.random() * 3 + 7;
+    const delay = Math.random() * 4;
+    span.style.animationDuration = duration + 's';
+    span.style.animationDelay = delay + 's';
+    document.body.appendChild(span);
+    setTimeout(() => { span.remove(); }, (duration + delay) * 1000 + 1000);
+  }
+}
+
 function burst(){
   const list = ['💕','✨','🎉','💖','🌸','🎊'];
   for (let i = 0; i < 16; i++){
     const s = document.createElement('span');
-    s.className = 'particle';
+    s.className = 'fall-effect';
     s.textContent = list[i % list.length];
-    s.style.left = (Math.random() * 100) + '%';
+    s.style.left = (Math.random() * 100) + 'vw';
     s.style.fontSize = (14 + Math.random() * 18) + 'px';
+    s.style.animationDuration = '2.5s';
     s.style.animationDelay = (Math.random() * 0.5) + 's';
     document.body.appendChild(s);
-    setTimeout(() => s.remove(), 2800);
+    setTimeout(() => s.remove(), 3000);
   }
 }
 
-/* ================== 生成结果区（复用） ================== */
+/* ================== 生成结果区 ================== */
 function showResult(payload, container){
   const code = b64e(JSON.stringify(payload));
 
@@ -286,6 +354,8 @@ function showResult(payload, container){
 
   bindCopy(container, () => text, container.querySelector('#copyTxt'));
   if (url) bindCopy(container, () => url, container.querySelector('#copyLnk'));
+
+  showLoveText();
 }
 
 /* ================== 路由 ================== */
@@ -307,7 +377,7 @@ function render(){
   else renderHome();
 }
 
-/* ================== 首页：挑卡片 ================== */
+/* ================== 首页 ================== */
 function renderHome(){
   document.title = '给你的心愿卡 🎁';
   app.innerHTML = `
@@ -339,7 +409,7 @@ function renderHome(){
   window.scrollTo(0, 0);
 }
 
-/* ================== 固定卡：写悄悄话 + 生成 ================== */
+/* ================== 固定卡 ================== */
 function renderCompose(id){
   const w = WISHES.find(x => x.id === id);
   if (!w) return renderHome();
@@ -353,8 +423,8 @@ function renderCompose(id){
         <p>${esc(w.desc)}</p>
       </div>
       <label class="field">
-        <span>想对她说的话（可以不写，最多 520 字）</span>
-        <textarea id="note" rows="3" maxlength="520" placeholder="比如：这个周末就想用…"></textarea>
+        <span>想对他说的话（可以不写，最多 520 字）</span>
+        <textarea id="note" rows="4" maxlength="520" placeholder="比如：这个周末就想用…"></textarea>
       </label>
       <button class="primary" id="gen">生成我的心愿卡 💌</button>
       <div id="result"></div>
@@ -364,9 +434,8 @@ function renderCompose(id){
   document.getElementById('back').addEventListener('click', () => { location.hash = ''; });
 
   document.getElementById('gen').addEventListener('click', () => {
-    const note = (document.getElementById('note').value || '').trim().slice(0, 80);
+    const note = (document.getElementById('note').value || '').trim().slice(0, 520);
     
-    // 注意这里：把发送者改成了“你的男朋友”
     showResult({
       id: w.id, emoji: w.emoji, title: w.title, desc: w.desc,
       tint: w.tint, note, from: '你的男朋友', t: Date.now() 
@@ -377,7 +446,7 @@ function renderCompose(id){
   });
 }
 
-/* ================== 自定义卡：他自己填 ================== */
+/* ================== 自定义卡 ================== */
 function renderCustom(){
   const emojis = ['✨','🎈','🍰','🌙','💫','🧸','🎀','🍓','🛍️','🧋'];
   let picked = '✨';
@@ -405,13 +474,13 @@ function renderCustom(){
 
       <label class="field">
         <span>心愿描述（可选，最多 520 字）</span>
-        <input class="inp" id="cDesc" maxlength="40" placeholder="比如：输的人负责点外卖" />
+        <textarea id="cDesc" rows="3" maxlength="520" placeholder="比如：输的人负责点外卖"></textarea>
         <div class="counter" id="dCount">0/520</div>
       </label>
 
       <label class="field">
         <span>想对她说的话（可选，最多 520 字）</span>
-        <textarea id="cNote" rows="3" maxlength="80" placeholder="比如：这个心愿我想留到下次见面用"></textarea>
+        <textarea id="cNote" rows="4" maxlength="520" placeholder="比如：这个心愿我想留到下次见面用"></textarea>
         <div class="counter" id="nCount">0/520</div>
       </label>
 
@@ -431,7 +500,7 @@ function renderCustom(){
   function sync(){
     pT.textContent = tEl.value.trim() || '我自己说';
     pD.textContent = dEl.value.trim() || '想要什么，你自己写';
-    document.getElementById('tCount').textContent = tEl.value.length + '/520';
+    document.getElementById('tCount').textContent = tEl.value.length + '/16';
     document.getElementById('dCount').textContent = dEl.value.length + '/520';
     document.getElementById('nCount').textContent = nEl.value.length + '/520';
   }
@@ -458,7 +527,6 @@ function renderCustom(){
     const desc = dEl.value.trim() || '这是我自己许下的心愿';
     const note = nEl.value.trim().slice(0, 520);
 
-    // 注意这里：把发送者改成了“你的男朋友”
     showResult({
       id: 'custom', emoji: picked, title, desc,
       tint: '#F0E6FF', note, from: '你的男朋友', t: Date.now()
@@ -505,7 +573,6 @@ function renderCard(data){
       btn.remove();
       burst();
 
-      // 🌟 触发微信推送给你！
       const pushTitle = `💌 你的男朋友选了心愿卡！`;
       const pushContent = `
         <h3>${data.emoji} ${data.title}</h3>
@@ -540,7 +607,14 @@ function renderCard(data){
 
 /* ================== 启动 ================== */
 window.addEventListener('hashchange', render);
+
 render();
+
+if (!location.hash.includes('w=')) {
+  setTimeout(() => {
+    showCakeRain();
+  }, 300);
+}
 </script>
 </body>
 </html>
