@@ -137,23 +137,22 @@
   /* ================== 特效动画区 ================== */
   /* 满屏蛋糕礼物下落 */
   .fall-effect {
-    position: fixed; top: -50px; z-index: 999; pointer-events: none;
+    position: fixed; top: -60px; z-index: 99999; pointer-events: none;
     animation: fallDown linear forwards;
     opacity: 0;
   }
   @keyframes fallDown {
     0% { transform: translateY(0) rotate(0deg); opacity: 0; }
-    10% { opacity: 0.8; }
-    90% { opacity: 0.8; }
-    100% { transform: translateY(105vh) rotate(360deg); opacity: 0; }
+    10% { opacity: 0.9; }
+    90% { opacity: 0.9; }
+    100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
   }
 
   /* 满屏飘艺术字 */
   .float-text {
-    position: fixed; bottom: -50px; z-index: 999; pointer-events: none;
-    font-family: 'KaiTi', 'STKaiti', 'Ma Shan Zheng', serif; /* 优先楷体，优雅复古 */
+    position: fixed; bottom: -60px; z-index: 99999; pointer-events: none;
+    font-family: 'KaiTi', 'STKaiti', 'Ma Shan Zheng', serif;
     font-size: 22px; font-weight: bold;
-    /* 柔和的玫瑰金/香槟色渐变 */
     background: linear-gradient(45deg, #D4A373, #FAEDCD, #E5B2B2, #D4A373);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
@@ -164,12 +163,11 @@
   }
   @keyframes floatUp {
     0% { transform: translateY(0) scale(0.9) rotate(-5deg); opacity: 0; }
-    15% { opacity: 0.7; }
-    80% { opacity: 0.7; }
-    100% { transform: translateY(-110vh) scale(1.1) rotate(5deg); opacity: 0; }
+    15% { opacity: 0.8; }
+    80% { opacity: 0.8; }
+    100% { transform: translateY(-115vh) scale(1.1) rotate(5deg); opacity: 0; }
   }
 
-  /* 基础动画 */
   @keyframes pop{from{opacity:0;transform:translateY(10px) scale(.97)}to{opacity:1;transform:none}}
   @keyframes rise{from{opacity:0;transform:translateY(24px) scale(.96)}to{opacity:1;transform:none}}
   @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
@@ -179,9 +177,6 @@
 <div id="app"></div>
 
 <script>
-/* =========================================================
-   ① 心愿卡列表 (已删掉礼物卡片)
-   ========================================================= */
 const WISHES = [
   { id:'meal',   emoji:'🍜', title:'一起吃顿好的',   desc:'你选餐厅，我买单，吃饱了再散步',     tint:'#FFE9D6' },
   { id:'meet',   emoji:'✈️', title:'见一面',         desc:'不管谁飞过去，把见面的日子定下来',   tint:'#DCEBFF' },
@@ -193,19 +188,14 @@ const WISHES = [
   { id:'custom', emoji:'✏️', title:'我自己说',       desc:'想要什么，你自己写',                 tint:'#F0E6FF', custom:true }
 ];
 
-/* =========================================================
-   ② 文案配置 & 你的专属推送 Token 👇👇👇
-   ========================================================= */
 const CONFIG = {
-  // ⚠️ 把这行单引号里的字母换成你在 pushplus.plus 获取的 Token！
-  pushplusToken: 'd107117981404b438b4f0554ac1954f3', 
+  pushplusToken: 'd107117981404b438b4f0554ac1954f3', // 👈 记得换成你的
   fromName : '你的女朋友',
   heroTitle: '生日快乐，饶自飞，我最爱的宝贝',
   heroSub  : '异地很远，但我想给你留一点随时能用的特权。<br>挑一张心愿卡，什么时候想用，就发给我。',
-  footer   : '任何一张我都会兑现，别客气 💕'
+  footer   : '任何一个我都会兑现，别客气 💕'
 };
 
-/* ================== 工具函数 ================== */
 const app = document.getElementById('app');
 
 function esc(s){
@@ -228,7 +218,6 @@ function b64d(str){
   return new TextDecoder().decode(bytes);
 }
 
-// 发送微信推送
 function sendPush(title, content) {
   if (!CONFIG.pushplusToken || CONFIG.pushplusToken === 'd107117981404b438b4f0554ac1954f3') {
     console.log('未配置 PushPlus Token，跳过推送');
@@ -244,7 +233,7 @@ async function copyText(t){
       await navigator.clipboard.writeText(t);
       return true;
     }
-  }catch(e){ /* 降级 */ }
+  }catch(e){}
   const ta = document.createElement('textarea');
   ta.value = t;
   ta.setAttribute('readonly','');
@@ -270,15 +259,15 @@ function bindCopy(root, getText, btn){
 /* ================== 特效函数 ================== */
 function showCakeRain() {
   const items = ['🎂', '🎁', '🎈', '🍰', '🧸', '🎀', '🛍️', '🥂'];
-  const count = 30;
+  const count = 35; // 多一点
   for (let i = 0; i < count; i++) {
     const span = document.createElement('span');
     span.className = 'fall-effect';
     span.textContent = items[Math.floor(Math.random() * items.length)];
     span.style.left = Math.random() * 100 + 'vw';
     span.style.fontSize = (Math.random() * 25 + 20) + 'px'; 
-    const duration = Math.random() * 4 + 6;
-    const delay = Math.random() * 5;
+    const duration = Math.random() * 3 + 6;
+    const delay = Math.random() * 3; // 错开出现
     span.style.animationDuration = duration + 's';
     span.style.animationDelay = delay + 's';
     document.body.appendChild(span);
@@ -296,7 +285,7 @@ function showLoveText() {
     span.style.left = (Math.random() * 80 + 10) + 'vw';
     span.style.fontSize = (Math.random() * 10 + 18) + 'px'; 
     const duration = Math.random() * 3 + 7;
-    const delay = Math.random() * 4;
+    const delay = Math.random() * 3;
     span.style.animationDuration = duration + 's';
     span.style.animationDelay = delay + 's';
     document.body.appendChild(span);
@@ -319,13 +308,9 @@ function burst(){
   }
 }
 
-/* ================== 生成结果区 ================== */
 function showResult(payload, container){
   const code = b64e(JSON.stringify(payload));
-
-  const base = (location.protocol === 'file:')
-    ? ''
-    : location.origin + location.pathname + location.search;
+  const base = (location.protocol === 'file:') ? '' : location.origin + location.pathname + location.search;
   const url = base ? (base + '#w=' + code) : '';
 
   const text =
@@ -348,7 +333,7 @@ function showResult(payload, container){
       <button class="copy" id="copyLnk">复制链接</button>
     </div>` : `
     <div class="linkbox warn">
-      <div class="lbl">⚠️ 现在是用本地文件打开的，链接没法分享给别人。<br>把网页传到网上（比如 GitHub Pages）之后就能生成链接啦，先用上面复制文字的方式吧～</div>
+      <div class="lbl">⚠️ 现在是用本地文件打开的，链接没法分享给别人。<br>把网页传到网上之后就能生成链接啦，先用上面复制文字的方式吧～</div>
     </div>`}
   `;
 
@@ -358,15 +343,11 @@ function showResult(payload, container){
   showLoveText();
 }
 
-/* ================== 路由 ================== */
 function getRoute(){
   const raw = location.hash.replace(/^#/, '');
   if (raw.startsWith('w=')){
-    try{
-      return { name:'card', data: JSON.parse(b64d(raw.slice(2))) };
-    }catch(e){
-      return { name:'home' };
-    }
+    try{ return { name:'card', data: JSON.parse(b64d(raw.slice(2))) }; }
+    catch(e){ return { name:'home' }; }
   }
   return { name:'home' };
 }
@@ -377,7 +358,6 @@ function render(){
   else renderHome();
 }
 
-/* ================== 首页 ================== */
 function renderHome(){
   document.title = '给你的心愿卡 🎁';
   app.innerHTML = `
@@ -409,7 +389,6 @@ function renderHome(){
   window.scrollTo(0, 0);
 }
 
-/* ================== 固定卡 ================== */
 function renderCompose(id){
   const w = WISHES.find(x => x.id === id);
   if (!w) return renderHome();
@@ -435,7 +414,6 @@ function renderCompose(id){
 
   document.getElementById('gen').addEventListener('click', () => {
     const note = (document.getElementById('note').value || '').trim().slice(0, 520);
-    
     showResult({
       id: w.id, emoji: w.emoji, title: w.title, desc: w.desc,
       tint: w.tint, note, from: '你的男朋友', t: Date.now() 
@@ -446,7 +424,6 @@ function renderCompose(id){
   });
 }
 
-/* ================== 自定义卡 ================== */
 function renderCustom(){
   const emojis = ['✨','🎈','🍰','🌙','💫','🧸','🎀','🍓','🛍️','🧋'];
   let picked = '✨';
@@ -537,7 +514,6 @@ function renderCustom(){
   });
 }
 
-/* ================== 收到卡片 ================== */
 function renderCard(data){
   const tint = /^#[0-9a-fA-F]{3,8}$/.test(data.tint || '') ? data.tint : '#FFEFF3';
   const key = 'redeemed_' + (data.t || data.id || 'x');
@@ -605,15 +581,14 @@ function renderCard(data){
   }
 }
 
-/* ================== 启动 ================== */
 window.addEventListener('hashchange', render);
-
 render();
 
+// 🌟 延时触发蛋糕雨，让页面先加载完
 if (!location.hash.includes('w=')) {
   setTimeout(() => {
     showCakeRain();
-  }, 300);
+  }, 800);
 }
 </script>
 </body>
