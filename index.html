@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <meta name="theme-color" content="#FFF9F7" />
-<title>给你的心愿卡 🎁</title>
+<title>生日快乐</title>
 <style>
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{margin:0;padding:0}
@@ -148,26 +148,6 @@
     100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
   }
 
-  /* 满屏飘艺术字 */
-  .float-text {
-    position: fixed; bottom: -60px; z-index: 99999; pointer-events: none;
-    font-family: 'KaiTi', 'STKaiti', 'Ma Shan Zheng', serif;
-    font-size: 22px; font-weight: bold;
-    background: linear-gradient(45deg, #D4A373, #FAEDCD, #E5B2B2, #D4A373);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    text-shadow: 0 2px 10px rgba(220, 180, 170, 0.3);
-    white-space: nowrap;
-    animation: floatUp 8s ease-in-out forwards;
-    opacity: 0;
-  }
-  @keyframes floatUp {
-    0% { transform: translateY(0) scale(0.9) rotate(-5deg); opacity: 0; }
-    15% { opacity: 0.8; }
-    80% { opacity: 0.8; }
-    100% { transform: translateY(-115vh) scale(1.1) rotate(5deg); opacity: 0; }
-  }
-
   @keyframes pop{from{opacity:0;transform:translateY(10px) scale(.97)}to{opacity:1;transform:none}}
   @keyframes rise{from{opacity:0;transform:translateY(24px) scale(.96)}to{opacity:1;transform:none}}
   @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
@@ -189,11 +169,10 @@ const WISHES = [
 ];
 
 const CONFIG = {
-  pushplusToken: 'd107117981404b438b4f0554ac1954f3', // 👈 记得换成你的
-  fromName : '你的女朋友',
-  heroTitle: '生日快乐，饶自飞，我最爱的宝贝',
+  pushplusToken: 'd107117981404b438b4f0554ac1954f3', // 👈 记得换成你自己的 Token
+  heroTitle: '生日快乐，饶自飞',
   heroSub  : '异地很远，但我想给你留一点随时能用的特权。<br>挑一张心愿卡，什么时候想用，就发给我。',
-  footer   : '任何一个我都会兑现，别客气 💕'
+  footer   : '任何一张我都会兑现，别客气 💕'
 };
 
 const app = document.getElementById('app');
@@ -220,7 +199,6 @@ function b64d(str){
 
 function sendPush(title, content) {
   if (!CONFIG.pushplusToken || CONFIG.pushplusToken === 'd107117981404b438b4f0554ac1954f3') {
-    console.log('未配置 PushPlus Token，跳过推送');
     return;
   }
   const url = `https://www.pushplus.plus/send?token=${CONFIG.pushplusToken}&title=${encodeURIComponent(title)}&content=${encodeURIComponent(content)}&template=html`;
@@ -256,10 +234,10 @@ function bindCopy(root, getText, btn){
   });
 }
 
-/* ================== 特效函数 ================== */
+// 仅保留生日蛋糕雨，删掉飘字
 function showCakeRain() {
   const items = ['🎂', '🎁', '🎈', '🍰', '🧸', '🎀', '🛍️', '🥂'];
-  const count = 35; // 多一点
+  const count = 35;
   for (let i = 0; i < count; i++) {
     const span = document.createElement('span');
     span.className = 'fall-effect';
@@ -267,24 +245,6 @@ function showCakeRain() {
     span.style.left = Math.random() * 100 + 'vw';
     span.style.fontSize = (Math.random() * 25 + 20) + 'px'; 
     const duration = Math.random() * 3 + 6;
-    const delay = Math.random() * 3; // 错开出现
-    span.style.animationDuration = duration + 's';
-    span.style.animationDelay = delay + 's';
-    document.body.appendChild(span);
-    setTimeout(() => { span.remove(); }, (duration + delay) * 1000 + 1000);
-  }
-}
-
-function showLoveText() {
-  const text = '爱你的李继琼';
-  const count = 15; 
-  for (let i = 0; i < count; i++) {
-    const span = document.createElement('span');
-    span.className = 'float-text';
-    span.textContent = text;
-    span.style.left = (Math.random() * 80 + 10) + 'vw';
-    span.style.fontSize = (Math.random() * 10 + 18) + 'px'; 
-    const duration = Math.random() * 3 + 7;
     const delay = Math.random() * 3;
     span.style.animationDuration = duration + 's';
     span.style.animationDelay = delay + 's';
@@ -339,8 +299,6 @@ function showResult(payload, container){
 
   bindCopy(container, () => text, container.querySelector('#copyTxt'));
   if (url) bindCopy(container, () => url, container.querySelector('#copyLnk'));
-
-  showLoveText();
 }
 
 function getRoute(){
@@ -359,7 +317,7 @@ function render(){
 }
 
 function renderHome(){
-  document.title = '给你的心愿卡 🎁';
+  document.title = '生日快乐';
   app.innerHTML = `
     <div class="wrap">
       <header class="hero">
@@ -584,7 +542,6 @@ function renderCard(data){
 window.addEventListener('hashchange', render);
 render();
 
-// 🌟 延时触发蛋糕雨，让页面先加载完
 if (!location.hash.includes('w=')) {
   setTimeout(() => {
     showCakeRain();
